@@ -48,6 +48,8 @@ export namespace Config {
       musicId: string;
       pinnedStickerId: string;
       basicStickerId: string;
+      shootUserId: string;
+      shootSelfId: string;
     };
     music: {
       mpvPath: string;
@@ -111,6 +113,8 @@ class Config {
         musicId: env.REWARDS_MUSIC_ID ?? '',
         pinnedStickerId: env.REWARDS_PINNED_STICKER_ID ?? '',
         basicStickerId: env.REWARDS_BASIC_STICKER_ID ?? '',
+        shootUserId: env.REWARDS_SHOOT_USER_ID ?? '',
+        shootSelfId: env.REWARDS_SHOOT_SELF_ID ?? '',
       },
 
       music: {

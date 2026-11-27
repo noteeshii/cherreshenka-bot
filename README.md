@@ -50,6 +50,8 @@ DONATION_ALERTS_ACCESS_TOKEN=your-donationalerts-oauth-token
 REWARDS_MUSIC_ID=your-music-reward-id
 REWARDS_BASIC_STICKER_ID=your-basic-sticker-reward-id
 REWARDS_PINNED_STICKER_ID=your-pinned-sticker-reward-id
+REWARDS_SHOOT_USER_ID=shoot-user-reward-id
+REWARDS_SHOOT_SELF_ID=shoot-self-reward-id
 
 MPV_PATH=mpv
 YT_DLP_PATH=yt-dlp
@@ -89,6 +91,7 @@ npm run dev
 | `DONATION_ALERTS_ACCESS_TOKEN`                                 | OAuth-токен для получения донатов; обязателен при текущем запуске                    |
 | `REWARDS_MUSIC_ID`                                             | ID награды заказа музыки                                                             |
 | `REWARDS_BASIC_STICKER_ID`, `REWARDS_PINNED_STICKER_ID`        | ID обычной и закрепляемой стикерных наград                                           |
+| `REWARDS_SHOOT_USER_ID`, `REWARDS_SHOOT_SELF_ID`               | ID наград для рулетки с собой или с другим пользователем                             |
 | `MPV_PATH`, `YT_DLP_PATH`                                      | Исполняемые файлы; по умолчанию `mpv` и `yt-dlp`                                     |
 | `YANDEX_MUSIC_TOKEN`                                           | OAuth-токен аккаунта Яндекс Музыки                                                   |
 | `AUCTION_BASE_PATH`, `AUCTION_ACCESS_TOKEN`                    | Базовый URL и Bearer-токен API аукциона для `UseSweet`                               |
@@ -111,23 +114,23 @@ npm run dev
 
 ### Команды
 
-| Имя команды в Streamer.bot | Пример чат-алиаса   | Назначение                                        |
-| -------------------------- | ------------------- | ------------------------------------------------- |
-| `SendCurrentTrack`         | `!песня`            | Текущий трек                                      |
-| `SendTracksQueue`          | `!треки`          | Первые 10 ожидающих заказов                       |
-| `SendTracksQueueSize`      | `!очередь`    | Число ожидающих треков                            |
-| `PauseCurrentTrack`        | `!пауза`            | Пауза                                             |
-| `ResumeCurrentTrack`       | `!продолжить`       | Продолжить воспроизведение                        |
-| `SkipCurrentTrack`         | `!пропустить`       | Пропустить текущий трек                           |
-| `SetTracksVolume`          | `!громкость 50`     | Громкость: целое число от 1 до 100                |
-| `RemoveTrackFromQueue`     | `!отмена 2`    | Удалить ожидающий заказ по позиции, начиная с 1   |
-| `LikeCurrentTrack`         | `!лайк`             | Лайк текущего трека Яндекс Музыки                 |
-| `DislikeCurrentTrack`      | `!дизлайк`          | «Не рекомендовать» текущий трек Яндекс Музыки     |
-| `ShootUser`                | `!выстрел <username>` | Выстрел в пользователя; без цели — в себя         |
-| `SendShootsStat`           | `!стата`         | Личная статистика                                 |
-| `SendShootLeaders`         | `!топвыстрелов`     | Пять лидеров по попаданиям                        |
-| `TrickOrTreat`             | `!сладостьилигадость`         | Розыгрыш сладости и игровых исходов               |
-| `UseSweet`                 | `!сладость <название>`     | Потратить сладость на лот аукциона стоимостью 500 |
+| Имя команды в Streamer.bot | Пример чат-алиаса      | Назначение                                        |
+| -------------------------- | ---------------------- | ------------------------------------------------- |
+| `SendCurrentTrack`         | `!песня`               | Текущий трек                                      |
+| `SendTracksQueue`          | `!треки`               | Первые 10 ожидающих заказов                       |
+| `SendTracksQueueSize`      | `!очередь`             | Число ожидающих треков                            |
+| `PauseCurrentTrack`        | `!пауза`               | Пауза                                             |
+| `ResumeCurrentTrack`       | `!продолжить`          | Продолжить воспроизведение                        |
+| `SkipCurrentTrack`         | `!пропустить`          | Пропустить текущий трек                           |
+| `SetTracksVolume`          | `!громкость 50`        | Громкость: целое число от 1 до 100                |
+| `RemoveTrackFromQueue`     | `!отмена 2`            | Удалить ожидающий заказ по позиции, начиная с 1   |
+| `LikeCurrentTrack`         | `!лайк`                | Лайк текущего трека Яндекс Музыки                 |
+| `DislikeCurrentTrack`      | `!дизлайк`             | «Не рекомендовать» текущий трек Яндекс Музыки     |
+| `SendShootsStat`           | `!стата`               | Личная статистика                                 |
+| `SendShootLeaders`         | `!таблица`             | Пять лидеров по попаданиям                        |
+| `TrickOrTreat`             | `!сладостьилигадость`  | Розыгрыш сладости и игровых исходов               |
+| `UseSweet`                 | `!сладость <название>` | Потратить сладость на лот аукциона стоимостью 500 |
+| `AddLot`                   | `!добавить <название>` | Добавиь лот в аукцион, стоимость лота 1000        |
 
 Примеры алиасов — рекомендации, а не встроенные настройки. Аргумент команды передаётся в поле `message` события.
 

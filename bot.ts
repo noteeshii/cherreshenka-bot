@@ -26,6 +26,7 @@ import {
   LikeCurrentTrack,
   DislikeCurrentTrack,
   ShootUser,
+  ShootSelf,
   SendShootsStat,
   SendShootLeaders,
   SendDonateMessage,
@@ -34,6 +35,7 @@ import {
   SendStickerToOverlay,
   TrickOrTreat,
   UseSweet,
+  AddLot
 } from '#actions';
 
 // Streamer.bot may pass Unicode format characters (for example U+034F) after
@@ -85,6 +87,7 @@ export class Bot {
       new LikeCurrentTrack(),
       new DislikeCurrentTrack(),
       new ShootUser(this.config),
+      new ShootSelf(this.config),
       new SendShootsStat(),
       new SendShootLeaders(),
       new SendDonateMessage(),
@@ -93,6 +96,7 @@ export class Bot {
       new SendStickerToOverlay(),
       new TrickOrTreat(),
       new UseSweet(),
+      new AddLot()
     ];
   }
 
