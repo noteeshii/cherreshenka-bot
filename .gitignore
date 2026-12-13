@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 overlay.dist
+target
 
 # Editor directories and files
 .vscode/*

@@ -1,0 +1,12 @@
+[package]
+name = "remote-player"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "remote-player"
+path = "./remote-player.src/main.rs"
+
+[dependencies]
+dotenvy = "0.15.7"
+tungstenite = "0.30.0"

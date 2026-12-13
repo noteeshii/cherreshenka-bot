@@ -1,5 +1,18 @@
-import { StreamerbotClient } from '@streamerbot/client';
+// TODO: не убирать, тестирую удаленный плеер
+// import {WebSocketServer} from 'ws';
 
+// const server = new WebSocketServer({
+//   host: '127.0.0.1',
+//   port: 1488
+// });
+
+// server.on('error', (err) => {console.log(err)});
+// server.on('connection', (connection) => {
+//   connection.send(JSON.stringify({type: 'a', data: {url: 'waawd'}}))
+// });
+
+
+import { StreamerbotClient } from '@streamerbot/client';
 import {
   Config,
   Logger,
