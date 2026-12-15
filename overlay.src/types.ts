@@ -4,6 +4,8 @@ export type StickerEffect = 'none' | 'foil' | 'holographic' | 'polychrome' | 'go
 
 export type HalloweenStickerEffect = 'none' | 'spider' | 'ghosts' | 'pumpkin';
 
+export type NewYearStickerEffect = 'none' | 'snowman' | 'reindeer' | 'tree';
+
 export type OverlayTheme = 'default' | 'halloween' | 'new_year';
 
 export type UserRole = 'channelOwner' | 'moderator' | 'vip' | 'subscriber' | 'follower';
@@ -22,6 +24,8 @@ export type Sticker = {
   pinned: boolean;
   effect: StickerEffect;
   halloweenEffect: HalloweenStickerEffect;
+  newYearEffect: NewYearStickerEffect;
+  newYearTrim: 'snowflakes' | 'garland';
   roles: UserRole[];
   customRewardId?: string | null;
 };

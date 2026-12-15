@@ -16,7 +16,12 @@ const themes = [
     description: 'Тёмное оформление с оранжевыми акцентами',
     disabled: false,
   },
-  { value: 'new_year', label: 'Новый год', description: 'Будет добавлено позднее', disabled: true },
+  {
+    value: 'new_year',
+    label: 'Новый год',
+    description: 'Снежинки, снеговик, оленёнок и ёлка с гирляндой',
+    disabled: false,
+  },
 ] as const satisfies ReadonlyArray<{
   value: OverlayTheme;
   label: string;

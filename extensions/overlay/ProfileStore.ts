@@ -112,11 +112,13 @@ export class ProfileStore {
     }
 
     const settings = sanitizeSettings(payload.settings, existing.profile.settings);
+    const themeChanged = settings.theme !== existing.profile.settings.theme;
     const boardReset = settings.safeAreaExcluded !== existing.profile.settings.safeAreaExcluded;
     existing.profile.name = payload.name?.trim() || existing.profile.name;
     existing.profile.updatedAt = incomingUpdatedAt || Date.now();
     existing.profile.settings = settings;
     if (boardReset) existing.board.reset();
+    else if (themeChanged) existing.board.refreshColors();
     return { profile: existing.profile, created: false, changed: true, boardReset };
   }
 }

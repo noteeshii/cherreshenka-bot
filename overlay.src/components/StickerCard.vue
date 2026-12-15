@@ -2,6 +2,7 @@
 import { computed, ref, type CSSProperties } from 'vue';
 import UserBadges from './UserBadges.vue';
 import MessageContent from './MessageContent.vue';
+import NewYearStickerEffect from './NewYearStickerEffect.vue';
 import HalloweenStickerEffect from './HalloweenStickerEffect.vue';
 import type { Sticker } from '../types';
 
@@ -16,6 +17,17 @@ const emit = defineEmits<{
 }>();
 const isDragging = ref(false);
 
+// Выбираем более контрастный цвет текста по относительной яркости бумаги.
+function contrastingInk(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((start) => {
+    const value = parseInt(hex.slice(start, start + 2), 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.179 ? '#fff' : '#000';
+}
+
+const winterInk = computed(() => contrastingInk(props.sticker.color));
+
 const position = computed(
   () =>
     ({
@@ -23,6 +35,7 @@ const position = computed(
       top: `${props.sticker.y}%`,
       '--rotate': `${props.sticker.rotation}deg`,
       '--paper': props.sticker.color,
+      '--winter-ink': winterInk.value,
     }) as CSSProperties,
 );
 
@@ -144,6 +157,15 @@ function startDragging(event: PointerEvent) {
     <span class="sticker-effect">
       <span v-if="sticker.effect === 'foil' || sticker.effect === 'gold'" class="sticker-texture" />
     </span>
+    <span v-if="sticker.newYearTrim === 'garland'" class="winter-garland" aria-hidden="true">
+      <span v-for="side in ['top', 'right', 'bottom', 'left']" :key="side" :class="side">
+        <i v-for="n in side === 'top' || side === 'bottom' ? 10 : 5" :key="n" />
+      </span>
+    </span>
+    <NewYearStickerEffect
+      v-if="sticker.newYearEffect && sticker.newYearEffect !== 'none'"
+      :effect="sticker.newYearEffect"
+    />
     <HalloweenStickerEffect v-if="halloweenEffect !== 'none'" :effect="halloweenEffect" />
     <span :class="['tape', 'tape--clear', { 'tape--pinned-top': sticker.pinned }]" />
     <span v-if="sticker.pinned" class="tape tape--clear tape--bottom" />

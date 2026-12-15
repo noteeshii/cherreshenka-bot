@@ -5,6 +5,7 @@ export type { ClientMessage, ServerMessage } from './types.ts';
 export type {
   ConnectionStatus,
   HalloweenStickerEffect,
+  NewYearStickerEffect,
   MessageFragment,
   OverlaySettings,
   OverlayTheme,

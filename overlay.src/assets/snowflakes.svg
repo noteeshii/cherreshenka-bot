@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 48">
+  <defs>
+    <path id="arm" d="M0 0V-21M-6-16L0-10L6-16"/>
+    <g id="flake" stroke-linecap="round" fill="none">
+      <use href="#arm"/><use href="#arm" transform="rotate(60)"/>
+      <use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/>
+      <use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+    </g>
+    <g id="snow">
+      <use href="#flake" stroke="#468fbe" stroke-width="6"/>
+      <use href="#flake" stroke="white" stroke-width="3"/>
+    </g>
+  </defs>
+  <use href="#snow" transform="translate(55 24)"/>
+  <use href="#snow" transform="translate(17 28) rotate(15) scale(.7)"/>
+  <use href="#snow" transform="translate(93 19) rotate(-15) scale(.7)"/>
+</svg>

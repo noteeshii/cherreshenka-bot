@@ -2082,3 +2082,223 @@ footer {
     transform: scale(1.03);
   }
 }
+
+.new-year-decoration {
+  display: none;
+  pointer-events: none;
+}
+.app[data-theme='new_year'] {
+  .sticker {
+    color: var(--winter-ink);
+  }
+
+  .sticker .tape {
+    overflow: visible;
+    clip-path: none;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .sticker .tape::before {
+    content: '';
+    position: absolute;
+    inset: -5px -7px;
+    background: url('./assets/snowflakes.svg') center/contain no-repeat;
+    filter: drop-shadow(0 2px 1px #16394e55);
+    pointer-events: none;
+  }
+  .sticker .tape::after {
+    display: none;
+  }
+  .sticker.leaving .tape::before {
+    animation: winter-release 0.28s ease-in forwards;
+  }
+  .new-year-decoration {
+    display: block;
+    position: absolute;
+    z-index: 4;
+    width: 72px;
+    bottom: -20px;
+    left: -57px;
+    overflow: visible;
+    filter: drop-shadow(2px 3px 2px #12253855);
+    transform-origin: 50% 95%;
+    animation: winter-sway 2.8s ease-in-out infinite alternate;
+  }
+  .mini .new-year-decoration {
+    width: 54px;
+    bottom: -15px;
+    left: -44px;
+  }
+  .new-year-decoration:has(.winter-peek) {
+    animation: winter-peek 4s ease-in-out infinite;
+  }
+  .winter-wave {
+    transform-origin: 34px 75px;
+    animation: winter-wave 2.6s ease-in-out infinite;
+  }
+  .winter-blink,
+  .winter-ears {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: winter-blink 4s infinite;
+  }
+  .winter-ears {
+    animation: winter-ears 3s ease-in-out infinite;
+  }
+  .winter-light,
+  .winter-nose {
+    animation: winter-glow 1.2s ease-in-out infinite alternate;
+  }
+}
+@keyframes winter-sway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+@keyframes winter-peek {
+  0%,
+  100% {
+    transform: translate(8%, 10%) rotate(5deg);
+  }
+  40%,
+  70% {
+    transform: translate(-5%, -8%) rotate(-9deg);
+  }
+}
+@keyframes winter-wave {
+  15%,
+  45% {
+    transform: rotate(25deg);
+  }
+  0%,
+  30%,
+  60%,
+  100% {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes winter-blink {
+  0%,
+  80%,
+  86%,
+  100% {
+    transform: scaleY(1);
+  }
+  83% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes winter-ears {
+  0%,
+  40%,
+  60%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.6);
+  }
+}
+@keyframes winter-glow {
+  from {
+    filter: brightness(0.85);
+  }
+  to {
+    filter: brightness(1.45) drop-shadow(0 0 3px #ffe595);
+  }
+}
+@keyframes winter-release {
+  to {
+    transform: rotate(25deg) translateY(10px);
+    opacity: 0;
+  }
+}
+
+.winter-garland {
+  display: none;
+  position: absolute;
+  inset: 1px 1px -4px;
+  pointer-events: none;
+  z-index: 3;
+  border: 2px solid #174637;
+  border-radius: 9px;
+  > span {
+    display: flex;
+    position: absolute;
+    align-items: center;
+    justify-content: space-around;
+  }
+  .top,
+  .bottom {
+    left: 4px;
+    right: 4px;
+    height: 0;
+  }
+  .top {
+    top: -1px;
+  }
+  .bottom {
+    bottom: -1px;
+    flex-direction: row-reverse;
+  }
+  .left,
+  .right {
+    top: 5px;
+    bottom: 5px;
+    width: 0;
+    flex-direction: column;
+  }
+  .left {
+    left: -1px;
+  }
+  .right {
+    right: -1px;
+    flex-direction: column-reverse;
+  }
+  i {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    color: #ff3655;
+    background: radial-gradient(circle at 35% 30%, white 10%, currentColor 45%);
+    border: 1px solid #153f36;
+    box-shadow: 0 0 6px currentColor;
+    animation: winter-twinkle 1s ease-in-out infinite alternate;
+  }
+  i:nth-child(4n + 2) {
+    color: #ffdc36;
+    animation-delay: -0.5s;
+  }
+  i:nth-child(4n + 3) {
+    color: #39baff;
+    animation-delay: -1s;
+  }
+  i:nth-child(4n) {
+    color: #36ed95;
+    animation-delay: -1.5s;
+  }
+}
+.app[data-theme='new_year'] .winter-garland {
+  display: block;
+  ~ .tape {
+    display: none;
+  }
+}
+@keyframes winter-twinkle {
+  from {
+    opacity: 0.8;
+    box-shadow: none;
+  }
+  to {
+    opacity: 1;
+    box-shadow:
+      0 0 4px white,
+      0 0 9px currentColor;
+  }
+}

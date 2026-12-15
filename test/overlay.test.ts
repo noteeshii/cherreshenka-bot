@@ -317,6 +317,9 @@ test('стикеры синхронизируются между клиента�
   const first = lastStickers(chatFirst, 'chat')!.stickers[0];
   const second = lastStickers(chatSecond, 'chat')!.stickers[0];
   assert.deepEqual(stable(first), stable(second));
+  assert.equal(first.newYearTrim, second.newYearTrim);
+  assert.equal(first.newYearEffect, second.newYearEffect);
+  assert.ok(['none', 'snowman', 'reindeer', 'tree'].includes(first.newYearEffect));
   assert.equal(first.halloweenEffect, second.halloweenEffect);
   assert.ok(['none', 'spider', 'ghosts', 'pumpkin'].includes(first.halloweenEffect));
   assert.equal(first.syncId, 'chat:message-one');
@@ -342,6 +345,8 @@ test('стикеры синхронизируются между клиента�
   await waitUntil(() => lastStickers(reconnected, 'chat')?.stickers.length === 1);
   const restored = lastStickers(reconnected, 'chat')!.stickers[0];
   assert.deepEqual(stable(restored), stable(second));
+  assert.equal(restored.newYearTrim, second.newYearTrim);
+  assert.equal(restored.newYearEffect, second.newYearEffect);
   assert.equal(restored.halloweenEffect, second.halloweenEffect);
 
   // Удаление сообщения в чате убирает стикер после анимации ухода.

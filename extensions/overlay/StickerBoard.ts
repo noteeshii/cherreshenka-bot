@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 
 import type {
   HalloweenStickerEffect,
+  NewYearStickerEffect,
   OverlaySettings,
   QueuedSticker,
   Sticker,
@@ -65,6 +66,28 @@ const HALLOWEEN_EFFECTS: readonly HalloweenStickerEffect[] = [
 export const rollHalloweenEffect = (random: () => number = Math.random): HalloweenStickerEffect =>
   HALLOWEEN_EFFECTS[Math.floor(random() * HALLOWEEN_EFFECTS.length)] ?? 'none';
 
+const NEW_YEAR_COLORS = [
+  '#2c405b',
+  '#688aaf',
+  '#d1dbe5',
+  '#f7f8fc',
+  '#7ebcdc',
+  '#758676',
+  '#becdc4',
+  '#eff0f4',
+  '#c3d7d8',
+  '#a6d2d3',
+];
+const PALETTES = {
+  default: DEFAULT_COLORS,
+  halloween: HALLOWEEN_COLORS,
+  new_year: NEW_YEAR_COLORS,
+};
+const NEW_YEAR_EFFECTS: readonly NewYearStickerEffect[] = ['none', 'snowman', 'reindeer', 'tree'];
+
+export const rollNewYearEffect = (random: () => number = Math.random): NewYearStickerEffect =>
+  NEW_YEAR_EFFECTS[Math.floor(random() * NEW_YEAR_EFFECTS.length)] ?? 'none';
+
 type BoardOptions = {
   profileId: string;
   settings: () => OverlaySettings;
@@ -107,6 +130,8 @@ export class StickerBoard {
       roles: input.roles ?? [],
       effect: rollEffect(),
       halloweenEffect: rollHalloweenEffect(),
+      newYearEffect: rollNewYearEffect(),
+      newYearTrim: Math.random() < 0.5 ? 'snowflakes' : 'garland',
       pinned: input.pinned === true,
       customRewardId: input.customRewardId || null,
       lifetimeMs: input.lifetimeMs ?? this.settings().lifetime * 1000,
@@ -184,19 +209,28 @@ export class StickerBoard {
     return this.stickers.find((sticker) => sticker.syncId === syncId);
   }
 
+  public refreshColors(): void {
+    if (!this.stickers.length) return;
+    for (const sticker of this.stickers) sticker.color = this.colorFor(sticker.id);
+    this.onChange();
+  }
+
+  private colorFor(id: number): string {
+    const colors = PALETTES[this.settings().theme];
+    return colors[id % colors.length];
+  }
+
   private show(queued: QueuedSticker): boolean {
     const position = this.findPosition();
     if (!position) return false;
     const id = this.nextId++;
-    const settings = this.settings();
-    const colors = settings.theme === 'halloween' ? HALLOWEEN_COLORS : DEFAULT_COLORS;
     const sticker: Sticker = {
       id,
       syncId: queued.syncId,
       author: queued.author,
       text: queued.text,
       content: queued.content,
-      color: colors[id % colors.length],
+      color: this.colorFor(id),
       x: position.x,
       y: position.y,
       rotation: -6 + Math.random() * 12,
@@ -204,6 +238,8 @@ export class StickerBoard {
       pinned: queued.pinned,
       effect: queued.effect,
       halloweenEffect: queued.halloweenEffect,
+      newYearEffect: queued.newYearEffect,
+      newYearTrim: queued.newYearTrim,
       roles: queued.roles,
       customRewardId: queued.customRewardId,
     };

@@ -1,7 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { StickerBoard, rollHalloweenEffect } from '../extensions/overlay/StickerBoard.ts';
+import {
+  StickerBoard,
+  rollHalloweenEffect,
+  rollNewYearEffect,
+} from '../extensions/overlay/StickerBoard.ts';
 import type { OverlaySettings } from '../extensions/overlay/types.ts';
 
 const SETTINGS: OverlaySettings = {
@@ -37,7 +41,7 @@ test('Halloween-эффекты занимают четыре равных диа
 });
 
 test('Halloween-декор назначается независимо от существующего эффекта стикера', (t) => {
-  const randomValues = [0.02, 0.6];
+  const randomValues = [0.02, 0.6, 0.8, 0.499999];
   t.mock.method(Math, 'random', () => randomValues.shift() ?? 0.5);
 
   const board = new StickerBoard({
@@ -52,4 +56,47 @@ test('Halloween-декор назначается независимо от су
   assert.equal(board.items.length, 1);
   assert.equal(board.items[0]?.effect, 'holographic');
   assert.equal(board.items[0]?.halloweenEffect, 'ghosts');
+  assert.equal(board.items[0]?.newYearTrim, 'snowflakes');
+});
+
+test('Новогодний декор занимает четыре равных диапазона', () => {
+  for (const [i, effect] of ['none', 'snowman', 'reindeer', 'tree'].entries()) {
+    assert.equal(
+      rollNewYearEffect(() => i / 4),
+      effect,
+    );
+    assert.equal(
+      rollNewYearEffect(() => (i + 1) / 4 - 0.000001),
+      effect,
+    );
+  }
+});
+
+test('Смена темы сохраняет закрепление и оба эффекта стикера', (t) => {
+  const values = [0.02, 0.6, 0.8, 0.5];
+  t.mock.method(Math, 'random', () => values.shift() ?? 0.5);
+  const settings = { ...SETTINGS };
+  const board = new StickerBoard({
+    profileId: 'winter',
+    settings: () => settings,
+    onChange: () => {},
+  });
+  t.after(() => board.dispose());
+  board.add({ author: 'viewer', text: 'Привет!', pinned: true });
+  const original = { ...board.items[0] };
+  settings.theme = 'new_year';
+  board.refreshColors();
+  assert.deepEqual(board.items, [
+    {
+      ...original,
+      color: '#688aaf',
+      effect: 'holographic',
+      newYearEffect: 'tree',
+      newYearTrim: 'garland',
+      pinned: true,
+    },
+  ]);
+  settings.theme = 'halloween';
+  board.refreshColors();
+  assert.deepEqual(board.items, [original]);
 });
