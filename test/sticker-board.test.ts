@@ -60,7 +60,7 @@ test('Halloween-декор назначается независимо от су
 });
 
 test('Новогодний декор занимает четыре равных диапазона', () => {
-  for (const [i, effect] of ['none', 'snowman', 'reindeer', 'tree'].entries()) {
+  for (const [i, effect] of ['gift', 'snowman', 'reindeer', 'tree'].entries()) {
     assert.equal(
       rollNewYearEffect(() => i / 4),
       effect,

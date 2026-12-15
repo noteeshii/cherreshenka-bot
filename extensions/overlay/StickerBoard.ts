@@ -83,10 +83,10 @@ const PALETTES = {
   halloween: HALLOWEEN_COLORS,
   new_year: NEW_YEAR_COLORS,
 };
-const NEW_YEAR_EFFECTS: readonly NewYearStickerEffect[] = ['none', 'snowman', 'reindeer', 'tree'];
+const NEW_YEAR_EFFECTS: readonly NewYearStickerEffect[] = ['gift', 'snowman', 'reindeer', 'tree'];
 
 export const rollNewYearEffect = (random: () => number = Math.random): NewYearStickerEffect =>
-  NEW_YEAR_EFFECTS[Math.floor(random() * NEW_YEAR_EFFECTS.length)] ?? 'none';
+  NEW_YEAR_EFFECTS[Math.floor(random() * NEW_YEAR_EFFECTS.length)] ?? 'gift';
 
 type BoardOptions = {
   profileId: string;

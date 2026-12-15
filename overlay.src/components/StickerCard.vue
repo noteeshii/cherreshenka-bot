@@ -162,10 +162,7 @@ function startDragging(event: PointerEvent) {
         <i v-for="n in side === 'top' || side === 'bottom' ? 10 : 5" :key="n" />
       </span>
     </span>
-    <NewYearStickerEffect
-      v-if="sticker.newYearEffect && sticker.newYearEffect !== 'none'"
-      :effect="sticker.newYearEffect"
-    />
+    <NewYearStickerEffect :effect="sticker.newYearEffect" />
     <HalloweenStickerEffect v-if="halloweenEffect !== 'none'" :effect="halloweenEffect" />
     <span :class="['tape', 'tape--clear', { 'tape--pinned-top': sticker.pinned }]" />
     <span v-if="sticker.pinned" class="tape tape--clear tape--bottom" />

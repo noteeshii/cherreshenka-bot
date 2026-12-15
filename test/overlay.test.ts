@@ -319,7 +319,7 @@ test('стикеры синхронизируются между клиента�
   assert.deepEqual(stable(first), stable(second));
   assert.equal(first.newYearTrim, second.newYearTrim);
   assert.equal(first.newYearEffect, second.newYearEffect);
-  assert.ok(['none', 'snowman', 'reindeer', 'tree'].includes(first.newYearEffect));
+  assert.ok(['gift', 'snowman', 'reindeer', 'tree'].includes(first.newYearEffect));
   assert.equal(first.halloweenEffect, second.halloweenEffect);
   assert.ok(['none', 'spider', 'ghosts', 'pumpkin'].includes(first.halloweenEffect));
   assert.equal(first.syncId, 'chat:message-one');
